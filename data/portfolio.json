@@ -1,0 +1,64 @@
+{
+    "profile": {
+        "name": "Dork Meas",
+        "title": "Building Digital Experiences",
+        "description": "Computer Science student creating modern Web and Mobile Applications with clean architecture and premium user experience.",
+        "about": "I am passionate about software development, frontend technologies, backend systems and mobile application development. I focus on creating simple, scalable and user-friendly applications."
+    },
+    "skills": [
+        "JavaScript",
+        "TypeScript",
+        "PHP",
+        "Python",
+        "C#",
+        "Java",
+        "Dart",
+        "Kotlin"
+    ],
+    "projects": [
+        {
+            "name": "",
+            "description": "",
+            "icon": "bi-cart",
+            "github": "https://github.com/dorkmeas"
+        },
+        {
+            "name": "",
+            "description": "",
+            "icon": "bi-journal-text",
+            "github": "https://github.com/dorkmeas"
+        },
+        {
+            "name": "",
+            "description": "",
+            "icon": "bi-people",
+            "github": "https://github.com/dorkmeas"
+        }
+    ],
+    "contacts": [
+        {
+            "name": "Email",
+            "value": "dorkmeas@gmail.com",
+            "icon": "bi-envelope",
+            "link": "https://mail.google.com/mail/?view=cm&fs=1&to=dorkmeas@gmail.com&su=Project%20Collaboration%20Inquiry&body=Dear%20Dork%20Meas,%0A%0AI%20hope%20you%20are%20doing%20well.%0A%0AI%20would%20like%20to%20discuss%20a%20potential%20project%20with%20you.%20I%20am%20interested%20in%20working%20with%20you%20and%20would%20like%20to%20know%20more%20about%20your%20services,%20availability,%20and%20the%20process%20for%20starting%20this%20project.%0A%0APlease%20let%20me%20know%20if%20we%20can%20discuss%20the%20project%20details%20further.%0A%0AThank%20you,%20and%20I%20look%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards,%0A[Your%20Name]"
+        },
+        {
+            "name": "GitHub",
+            "value": "github.com/dorkmeas",
+            "icon": "bi-github",
+            "link": "https://github.com/dorkmeas"
+        },
+        {
+            "name": "LinkedIn",
+            "value": "linkedin.com/in/dorkmeas",
+            "icon": "bi-linkedin",
+            "link": "https://linkedin.com/in/dorkmeas"
+        },
+        {
+            "name": "Location",
+            "value": "Phnom Penh, Cambodia",
+            "icon": "bi-geo-alt",
+            "link": "https://maps.app.goo.gl/u1pjmijrACgALExA8"
+        }
+    ]
+}
