@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dork Meas | Developer Portfolio</title>
+    <meta name="description" content="Professional developer portfolio of Dork Meas.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="bi bi-code-slash"></i>
+                    {{profile.name}}
+                </a>
+
+                <!-- Mobile Theme Button -->
+                <div class="mobile-theme d-lg-none">
+                    <button class="theme-btn" @click="toggleTheme">
+                        <i class="bi" :class="theme === 'dark' ? 'bi-sun' : 'bi-moon'"></i>
+                    </button>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item" v-for="menu in menus" :key="menu.title">
+                            <a class="nav-link" :href="menu.link">{{menu.title}}</a>
+                        </li>
+
+                        <!-- Desktop Theme -->
+                        <li class="nav-item ms-lg-3 d-none d-lg-block">
+                            <button class="theme-btn" @click="toggleTheme">
+                                <i class="bi" :class="theme === 'dark' ? 'bi-sun' : 'bi-moon'"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <span class="badge">Developer Portfolio</span>
+                        <h1 class="fw-bold mt-4">{{profile.title}}</h1>
+                        <p class="lead mt-4">{{profile.description}}</p>
+
+                        <div class="hero-actions mt-5">
+                            <a href="#projects" class="btn btn-primary btn-lg rounded-pill">
+                                Explore Work
+                            </a>
+                            <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-pill">
+                                Contact
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="profile-card">
+                            <img src="assets/images/profile.jpg" alt="Profile" class="img-fluid">
+                            <div class="glass-card">
+                                <h5>Full Stack Developer</h5>
+                                <p>Vue · Bootstrap · Flutter</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <p class="about-text">{{profile.about}}</p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3" v-for="skill in skills" :key="skill">
+                        <div class="skill-card">
+                            <i class="bi bi-check-circle"></i>
+                            <h5 class="mt-3">{{skill}}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div class="row g-4">
+                    <div class="col-lg-4" v-for="project in projects" :key="project.name">
+                        <div class="project-card">
+                            <div class="icon-box">
+                                <i class="bi" :class="project.icon"></i>
+                            </div>
+                            <h4>{{project.name}}</h4>
+                            <p>{{project.description}}</p>
+                            <a :href="project.github" target="_blank">
+                                View Project
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Let's Work Together</h2>
+                <p class="about-text">Feel free to connect through my professional platforms.</p>
+
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 col-lg-3" v-for="contact in contacts" :key="contact.name">
+                        <a :href="contact.link" class="contact-item" target="_blank">
+                            <div class="contact-icon">
+                                <i class="bi" :class="contact.icon"></i>
+                            </div>
+                            <h5>{{contact.name}}</h5>
+                            <p>{{contact.value}}</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="availability-card mt-5">
+                    <div>
+                        <span class="status-dot"></span>
+                        Available for opportunities
+                    </div>
+                    <a href="assets/files/CV.pdf" class="btn btn-primary rounded-pill">
+                        <i class="bi bi-download"></i>
+                        Download CV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="premium-footer">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <h3>
+                            <i class="bi bi-code-slash"></i>
+                            {{profile.name}}
+                        </h3>
+                        <p>Building modern digital experiences with clean code, modern technologies and great user
+                            experience.</p>
+
+                        <div class="social-links">
+                            <a href="https://github.com/dorkmeas" aria-label="Github">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/dorkmeas" aria-label="Linkedin">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dorkmeas@gmail.com" aria-label="Email">
+                                <i class="bi bi-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 footer-navigation">
+                        <h5>Navigation</h5>
+                        <ul class="footer-links">
+                            <li v-for="menu in menus" :key="menu.title">
+                                <a :href="menu.link">{{menu.title}}</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <h5>Built With</h5>
+                        <div class="tech-stack">
+                            <span>
+                                <i class="bi bi-bootstrap"></i>
+                                Bootstrap
+                            </span>
+                            <span>
+                                <i class="bi bi-code-slash"></i>
+                                Vue
+                            </span>
+                            <span>
+                                <i class="bi bi-filetype-js"></i>
+                                JavaScript
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="mt-5">
+
+                <div class="footer-bottom">
+                    <p>© {{year}} {{profile.name}}. All rights reserved.</p>
+                    <p>Designed & Developed <i class="bi bi-heart-fill"></i></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
